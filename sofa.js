@@ -64,3 +64,8 @@
         setTimeout(initSofaBar, 2000);
     }
 })();
+document.addEventListener('click', function () {
+    if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+        document.documentElement.requestFullscreen().catch(function () {});
+    }
+}, { once: true });
