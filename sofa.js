@@ -8,8 +8,8 @@
         bar.id = 'sofa-bar';
         Object.assign(bar.style, {
             position: 'fixed',
-            top: '10px',
-            left: '10px',
+            top: '2px',
+            left: '8px',
             display: 'flex',
             gap: '8px',
             zIndex: '2147483647'
