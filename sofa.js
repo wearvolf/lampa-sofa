@@ -12,14 +12,12 @@
         Object.assign(bar.style, {
             position: 'fixed',
             top: '18px',
-            left: '43%',
-            transform: 'translateX(-50%)',
+            left: '280px', // Фиксированный отступ слева: не задевает "Главная - TMDB" и оставляет много места справа на проекторе
             display: 'flex',
             gap: '18px',
             zIndex: '2147483647'
         });
 
-        // Точная толщина (1.8) и размер (21px), совпадающие с родными иконками Lampa
         var backSvg = '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>';
         var closeSvg = '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>';
 
