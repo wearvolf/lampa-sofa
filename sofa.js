@@ -11,10 +11,11 @@
         bar.id = 'sofa-bar';
         Object.assign(bar.style, {
             position: 'fixed',
-            top: '14px',
-            left: '115px', // Встанут ровно между иконкой меню и заголовком
+            top: '16px',
+            left: '50%',
+            transform: 'translateX(-50%)', // Ровно по центру экрана в пустой зоне шапки
             display: 'flex',
-            gap: '10px',
+            gap: '16px',
             zIndex: '2147483647'
         });
 
@@ -24,13 +25,13 @@
             btn.title = title;
 
             Object.assign(btn.style, {
-                width: '34px',
-                height: '34px',
-                borderRadius: '50%', // Круглая форма в стиле Lampa
-                backgroundColor: 'rgba(255, 255, 255, 0.12)',
-                border: '1px solid rgba(255, 255, 255, 0.25)',
+                width: '44px',
+                height: '44px',
+                borderRadius: '50%',
+                backgroundColor: 'rgba(255, 255, 255, 0.14)',
+                border: '1px solid rgba(255, 255, 255, 0.3)',
                 color: '#ffffff',
-                fontSize: '18px',
+                fontSize: '22px',
                 fontWeight: 'bold',
                 display: 'flex',
                 alignItems: 'center',
@@ -40,16 +41,15 @@
                 transition: 'all 0.2s ease'
             });
 
-            // Подсветка и увеличение при наведении мыши
             btn.onmouseenter = function () {
                 btn.style.backgroundColor = hoverColor;
-                btn.style.transform = 'scale(1.12)';
+                btn.style.transform = 'scale(1.15)';
                 btn.style.borderColor = '#ffffff';
             };
             btn.onmouseleave = function () {
-                btn.style.backgroundColor = 'rgba(255, 255, 255, 0.12)';
+                btn.style.backgroundColor = 'rgba(255, 255, 255, 0.14)';
                 btn.style.transform = 'scale(1)';
-                btn.style.borderColor = 'rgba(255, 255, 255, 0.25)';
+                btn.style.borderColor = 'rgba(255, 255, 255, 0.3)';
             };
 
             btn.onclick = function (e) {
@@ -59,7 +59,6 @@
             return btn;
         }
 
-        // Кнопка Назад (подсвечивается белым/серым)
         bar.appendChild(createBtn('&#8592;', 'Назад', 'rgba(255, 255, 255, 0.35)', function () {
             if (window.Lampa && Lampa.Controller) {
                 Lampa.Controller.back();
@@ -68,7 +67,6 @@
             }
         }));
 
-        // Кнопка Выход (при наведении подсвечивается мягким красным)
         bar.appendChild(createBtn('&#10005;', 'Выход', 'rgba(220, 53, 69, 0.85)', function () {
             window.close();
         }));
