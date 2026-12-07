@@ -11,11 +11,11 @@
         bar.id = 'sofa-bar';
         Object.assign(bar.style, {
             position: 'fixed',
-            top: '16px',
-            left: '50%',
-            transform: 'translateX(-50%)', // Ровно по центру экрана в пустой зоне шапки
+            top: '12px',
+            left: '43%', // Сдвинули чуть левее от иконки поиска
+            transform: 'translateX(-50%)',
             display: 'flex',
-            gap: '16px',
+            gap: '20px',
             zIndex: '2147483647'
         });
 
@@ -25,13 +25,13 @@
             btn.title = title;
 
             Object.assign(btn.style, {
-                width: '44px',
-                height: '44px',
+                width: '52px', // Сделали крупнее
+                height: '52px',
                 borderRadius: '50%',
-                backgroundColor: 'rgba(255, 255, 255, 0.14)',
-                border: '1px solid rgba(255, 255, 255, 0.3)',
+                backgroundColor: 'rgba(255, 255, 255, 0.15)',
+                border: '1.5px solid rgba(255, 255, 255, 0.35)',
                 color: '#ffffff',
-                fontSize: '22px',
+                fontSize: '26px',
                 fontWeight: 'bold',
                 display: 'flex',
                 alignItems: 'center',
@@ -43,13 +43,13 @@
 
             btn.onmouseenter = function () {
                 btn.style.backgroundColor = hoverColor;
-                btn.style.transform = 'scale(1.15)';
+                btn.style.transform = 'scale(1.12)';
                 btn.style.borderColor = '#ffffff';
             };
             btn.onmouseleave = function () {
-                btn.style.backgroundColor = 'rgba(255, 255, 255, 0.14)';
+                btn.style.backgroundColor = 'rgba(255, 255, 255, 0.15)';
                 btn.style.transform = 'scale(1)';
-                btn.style.borderColor = 'rgba(255, 255, 255, 0.3)';
+                btn.style.borderColor = 'rgba(255, 255, 255, 0.35)';
             };
 
             btn.onclick = function (e) {
