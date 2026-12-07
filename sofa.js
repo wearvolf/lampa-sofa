@@ -11,7 +11,7 @@
         bar.id = 'sofa-bar';
         Object.assign(bar.style, {
             position: 'fixed',
-            top: '0.85em', // Подняли чуть выше (с 1.1em до 0.85em) на одну ось со штатными значками
+            top: '0.85em',
             left: '28em',
             display: 'flex',
             gap: '0.99em',
@@ -69,6 +69,15 @@
         }));
 
         document.body.appendChild(bar);
+
+        // Автоматический разворот во весь экран при готовности интерфейса и страховка на первый клик
+        function goFull() {
+            if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+                document.documentElement.requestFullscreen().catch(function () {});
+            }
+        }
+        goFull();
+        document.addEventListener('pointerdown', goFull, { once: true });
     }
 
     if (window.appready) {
