@@ -7,6 +7,11 @@
     function initSofaBar() {
         if (document.getElementById('sofa-bar')) return;
 
+        // Убираем белые зазоры и подложку при переключении оконного режима
+        document.documentElement.style.backgroundColor = '#000000';
+        document.body.style.backgroundColor = '#000000';
+        document.body.style.margin = '0';
+
         var bar = document.createElement('div');
         bar.id = 'sofa-bar';
         Object.assign(bar.style, {
@@ -81,7 +86,6 @@
 
         // Переключение полного экрана (вход/выход) по двойному клику левой кнопкой мыши
         document.addEventListener('dblclick', function (e) {
-            // Игнорируем двойной клик по нашим кнопкам, чтобы случайно не сработало
             if (bar.contains(e.target)) return;
 
             if (document.fullscreenElement) {
