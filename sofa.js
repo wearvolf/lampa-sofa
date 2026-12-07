@@ -12,7 +12,7 @@
         Object.assign(bar.style, {
             position: 'fixed',
             top: '0.85em', // Подняли чуть выше (с 1.1em до 0.85em) на одну ось со штатными значками
-            left: '23em',
+            left: '25em',
             display: 'flex',
             gap: '0.95em',
             zIndex: '2147483647'
