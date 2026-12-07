@@ -11,45 +11,44 @@
         bar.id = 'sofa-bar';
         Object.assign(bar.style, {
             position: 'fixed',
-            top: '12px',
-            left: '43%', // Сдвинули чуть левее от иконки поиска
+            top: '18px', // Выровнено строго по горизонтали со штатными иконками шапки
+            left: '43%',
             transform: 'translateX(-50%)',
             display: 'flex',
-            gap: '20px',
+            gap: '18px',
             zIndex: '2147483647'
         });
 
-        function createBtn(symbol, title, hoverColor, onClick) {
+        // Векторные иконки с толщиной линий как у иконок Lampa
+        var backSvg = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>';
+        var closeSvg = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>';
+
+        function createBtn(svgContent, title, hoverColor, onClick) {
             var btn = document.createElement('div');
-            btn.innerHTML = symbol;
+            btn.innerHTML = svgContent;
             btn.title = title;
 
             Object.assign(btn.style, {
-                width: '52px', // Сделали крупнее
-                height: '52px',
+                width: '48px',
+                height: '48px',
                 borderRadius: '50%',
-                backgroundColor: 'rgba(255, 255, 255, 0.15)',
-                border: '1.5px solid rgba(255, 255, 255, 0.35)',
+                backgroundColor: 'rgba(255, 255, 255, 0.1)', // Мягкий фон как у иконки профиля справа
+                border: 'none', // Убрали лишнюю тонкую рамку, чтобы не выбивалась из стиля
                 color: '#ffffff',
-                fontSize: '26px',
-                fontWeight: 'bold',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 cursor: 'pointer',
-                backdropFilter: 'blur(6px)',
                 transition: 'all 0.2s ease'
             });
 
             btn.onmouseenter = function () {
                 btn.style.backgroundColor = hoverColor;
                 btn.style.transform = 'scale(1.12)';
-                btn.style.borderColor = '#ffffff';
             };
             btn.onmouseleave = function () {
-                btn.style.backgroundColor = 'rgba(255, 255, 255, 0.15)';
+                btn.style.backgroundColor = 'rgba(255, 255, 255, 0.1)';
                 btn.style.transform = 'scale(1)';
-                btn.style.borderColor = 'rgba(255, 255, 255, 0.35)';
             };
 
             btn.onclick = function (e) {
@@ -59,7 +58,7 @@
             return btn;
         }
 
-        bar.appendChild(createBtn('&#8592;', 'Назад', 'rgba(255, 255, 255, 0.35)', function () {
+        bar.appendChild(createBtn(backSvg, 'Назад', 'rgba(255, 255, 255, 0.28)', function () {
             if (window.Lampa && Lampa.Controller) {
                 Lampa.Controller.back();
             } else {
@@ -67,7 +66,7 @@
             }
         }));
 
-        bar.appendChild(createBtn('&#10005;', 'Выход', 'rgba(220, 53, 69, 0.85)', function () {
+        bar.appendChild(createBtn(closeSvg, 'Выход', 'rgba(220, 53, 69, 0.85)', function () {
             window.close();
         }));
 
