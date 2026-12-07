@@ -11,14 +11,13 @@
         bar.id = 'sofa-bar';
         Object.assign(bar.style, {
             position: 'fixed',
-            top: '1.1em',
+            top: '0.85em', // Подняли чуть выше (с 1.1em до 0.85em) на одну ось со штатными значками
             left: '23em',
             display: 'flex',
             gap: '0.85em',
             zIndex: '2147483647'
         });
 
-        // Увеличили размер (1.35em) и толщину линий (2.4) до уровня штатных иконок Lampa
         var backSvg = '<svg style="width:1.35em;height:1.35em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>';
         var closeSvg = '<svg style="width:1.35em;height:1.35em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>';
 
