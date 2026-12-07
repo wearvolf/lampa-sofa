@@ -12,14 +12,15 @@
         Object.assign(bar.style, {
             position: 'fixed',
             top: '1.1em',
-            left: '21em', // В единицах em — масштабируется синхронно со шрифтом Lampa на 1080p и 4K
+            left: '23em', // Сдвинули чуть правее, чтобы был аккуратный зазор после "TMDB"
             display: 'flex',
-            gap: '0.8em',
+            gap: '0.85em',
             zIndex: '2147483647'
         });
 
-        var backSvg = '<svg style="width:1.1em;height:1.1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>';
-        var closeSvg = '<svg style="width:1.1em;height:1.1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>';
+        // Золотая середина по размеру (1.25em) и толщине линий (2.1)
+        var backSvg = '<svg style="width:1.25em;height:1.25em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>';
+        var closeSvg = '<svg style="width:1.25em;height:1.25em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>';
 
         function createBtn(svgContent, title, hoverColor, onClick) {
             var btn = document.createElement('div');
@@ -27,8 +28,8 @@
             btn.title = title;
 
             Object.assign(btn.style, {
-                width: '2.3em',
-                height: '2.3em',
+                width: '2.4em',
+                height: '2.4em',
                 borderRadius: '50%',
                 backgroundColor: 'rgba(255, 255, 255, 0.1)',
                 border: 'none',
@@ -80,4 +81,4 @@
     } else {
         setTimeout(initSofaBar, 2000);
     }
-})();
+})()
