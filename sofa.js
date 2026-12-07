@@ -70,7 +70,7 @@
 
         document.body.appendChild(bar);
 
-        // Автоматический разворот во весь экран при готовности интерфейса и страховка на первый клик
+        // Вход в полный экран при первом клике
         function goFull() {
             if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
                 document.documentElement.requestFullscreen().catch(function () {});
@@ -78,6 +78,22 @@
         }
         goFull();
         document.addEventListener('pointerdown', goFull, { once: true });
+
+        // Переключение полного экрана (вход/выход) по двойному клику левой кнопкой мыши
+        document.addEventListener('dblclick', function (e) {
+            // Игнорируем двойной клик по нашим кнопкам, чтобы случайно не сработало
+            if (bar.contains(e.target)) return;
+
+            if (document.fullscreenElement) {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen().catch(function () {});
+                }
+            } else {
+                if (document.documentElement.requestFullscreen) {
+                    document.documentElement.requestFullscreen().catch(function () {});
+                }
+            }
+        });
     }
 
     if (window.appready) {
