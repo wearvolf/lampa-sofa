@@ -11,15 +11,15 @@
         bar.id = 'sofa-bar';
         Object.assign(bar.style, {
             position: 'fixed',
-            top: '21px', // Скорректировали по вертикали под размер 40px, чтобы центры совпали со штатными иконками
-            left: '345px', // Ровно после "Главная - TMDB" с запасом от лупы на проекторе
+            top: '1.1em',
+            left: '21em', // В единицах em — масштабируется синхронно со шрифтом Lampa на 1080p и 4K
             display: 'flex',
-            gap: '14px',
+            gap: '0.8em',
             zIndex: '2147483647'
         });
 
-        var backSvg = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>';
-        var closeSvg = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>';
+        var backSvg = '<svg style="width:1.1em;height:1.1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>';
+        var closeSvg = '<svg style="width:1.1em;height:1.1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>';
 
         function createBtn(svgContent, title, hoverColor, onClick) {
             var btn = document.createElement('div');
@@ -27,8 +27,8 @@
             btn.title = title;
 
             Object.assign(btn.style, {
-                width: '40px',
-                height: '40px',
+                width: '2.3em',
+                height: '2.3em',
                 borderRadius: '50%',
                 backgroundColor: 'rgba(255, 255, 255, 0.1)',
                 border: 'none',
