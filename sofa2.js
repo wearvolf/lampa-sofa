@@ -74,6 +74,13 @@
         }));
 
         document.body.appendChild(bar);
+        function goFull() {
+            if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+                document.documentElement.requestFullscreen().catch(function () {});
+            }
+        }
+        goFull();
+        document.addEventListener('pointerdown', goFull, { once: true });
     }
 
     if (window.appready) {
