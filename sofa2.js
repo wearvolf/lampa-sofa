@@ -7,7 +7,6 @@
     function initSofaBar() {
         if (document.getElementById('sofa-bar')) return;
 
-        // Убираем белые зазоры и подложку при переключении оконного режима
         document.documentElement.style.backgroundColor = '#000000';
         document.body.style.backgroundColor = '#000000';
         document.body.style.margin = '0';
@@ -74,13 +73,6 @@
         }));
 
         document.body.appendChild(bar);
-        function goFull() {
-            if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
-                document.documentElement.requestFullscreen().catch(function () {});
-            }
-        }
-        goFull();
-        document.addEventListener('pointerdown', goFull, { once: true });
     }
 
     if (window.appready) {
