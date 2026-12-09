@@ -4,28 +4,28 @@
     if (window.sofa_parsers_loaded) return;
     window.sofa_parsers_loaded = true;
 
-    // Расширенный список популярных серверов Jacred / Jackett
+    // Проверенный список серверов парсеров без опечаток
     var parsers = [
         { id: 'bylampa_jacred', name: 'ByLampa JacRed (87.120.84.218)', url: 'http://87.120.84.218:9117', key: '333', interview: 'all', lang: 'lg' },
         { id: 'bylampa_jackett', name: 'ByLampa Jackett (8443)', url: 'http://87.120.84.218:8443', key: '777', interview: 'all', lang: 'df' },
+        { id: 'jacred_freebie', name: 'Jacred Freebie (Tomsk)', url: 'http://freebie.tom.ru', key: '', interview: 'all', lang: 'lg' },
+        { id: 'ru_jac_black', name: 'Jac Black RU (ru.jac.black)', url: 'https://jac.black', key: '', interview: 'all', lang: 'lg' },
         { id: 'jacred_xyz', name: 'Jacred XYZ (jacred.xyz)', url: 'https://jacred.xyz', key: '', interview: 'all', lang: 'lg' },
         { id: 'jac_red', name: 'JacRed Official (jac.red)', url: 'https://jac.red', key: '', interview: 'all', lang: 'lg' },
-        { id: 'ru_jac_black', name: 'Jac Black RU (ru.jac.black)', url: 'https://jac.black', key: '', interview: 'all', lang: 'lg' },
         { id: 'jr_maxvol', name: 'Jacred Maxvol Pro', url: 'https://maxvol.pro', key: '', interview: 'healthy', lang: 'df' },
         { id: 'jacred_ru', name: 'Jacred RU (jac-red.ru)', url: 'http://jac-red.ru', key: '', interview: 'all', lang: 'lg' },
-        { id: 'jacred_freebie', name: 'Jacred Freebie (Tomsk)', url: 'http://freebie.tom.ru', key: '', interview: 'all', lang: 'lg' },
         { id: 'jac_black_port', name: 'Jac Black (9117)', url: 'http://jacblack.ru:9117', key: '', interview: 'all', lang: 'lg' },
         { id: 'local_torr', name: 'Локальный (127.0.0.1:8090)', url: 'http://127.0.0.1:8090', key: '', interview: 'all', lang: 'lg' }
     ];
 
     function checkParser(item, callback) {
         var cleanUrl = item.url.replace(/\/$/, '');
-        var testUrl = cleanUrl + '/api/v2.0/indexers/status:healthy/results?apikey=' + (item.key || '');
+        var testUrl = cleanUrl + '/api/v2.0/indexers/all/results?apikey=' + (item.key || '') + '&Query=test';
         var xhr = new XMLHttpRequest();
-        xhr.timeout = 3000;
+        xhr.timeout = 3500;
         xhr.open('GET', testUrl, true);
         xhr.onload = function () {
-            callback(xhr.status === 200);
+            callback(xhr.status >= 200 && xhr.status < 300);
         };
         xhr.onerror = xhr.ontimeout = function () {
             callback(false);
@@ -45,11 +45,10 @@
         Lampa.Storage.set('sofa_selected_parser', item.id);
     }
 
-    // Ручной ввод произвольного адреса парсера
     function openManualInput(enabledCtrl) {
         var currentUrl = Lampa.Storage.get('jackett_url', '');
         Lampa.Input.edit({
-            title: 'Введите адрес парсера (например, jacred.xyz)',
+            title: 'Введите адрес парсера (например, jacred.freebie.tom.ru)',
             value: currentUrl,
             free: true,
             nosave: true
@@ -72,10 +71,13 @@
     }
 
     function autoSelectWorkingParser(silent) {
+        var currentUrl = Lampa.Storage.get('jackett_url', '');
         var currentId = Lampa.Storage.get('sofa_selected_parser', '');
-        if (currentId === 'custom_manual') return; // Не перезаписываем ручной ввод при старте
+        if (currentId === 'custom_manual') return;
 
-        var currentItem = parsers.find(function (p) { return p.id === currentId; });
+        var currentItem = parsers.find(function (p) {
+            return p.id === currentId || p.url.replace(/^https?:\/\//, '') === currentUrl;
+        });
 
         function findFirstAlive(index) {
             if (index >= parsers.length) {
@@ -123,7 +125,6 @@
         Promise.all(checks).then(function (items) {
             items.sort(function (a, b) { return (b.alive === a.alive) ? 0 : (b.alive ? 1 : -1); });
 
-            // Добавляем пункт ручного ввода в начало списка
             items.unshift({
                 title: '<span style="color:#ff9800; margin-right:8px;">✎</span> Ввести свой адрес вручную...',
                 manual: true
